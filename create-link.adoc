@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: create-link.html 
 keywords: connect, connection, link, lambda link, associate link, create link, authenticate link 
-summary: Vous pouvez créer et gérer des liens pour établir une relation de confiance et une connectivité entre un compte NetApp Workload Factory et un ou plusieurs systèmes de fichiers FSx for ONTAP. 
+summary: Créez un lien Lambda, associez-le aux systèmes de fichiers FSx for ONTAP et authentifiez le lien pour connecter un compte Workload Factory pour une gestion avancée d’ONTAP. 
 ---
-= Connectez-vous à un système de fichiers Amazon FSx for ONTAP avec un lien Lambda
+= Connectez Workload Factory à FSx for ONTAP via un lien Lambda
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/
@@ -20,7 +20,7 @@ Les liens utilisent AWS Lambda pour exécuter du code en réponse à des événe
 
 Vous pouvez créer un lien dans votre compte lors de la définition d’un système de fichiers FSx for ONTAP. Vous utilisez le lien pour ce système de fichiers, et vous pouvez également l’utiliser pour d’autres systèmes de fichiers FSx for ONTAP. Vous pouvez également associer un lien à un système de fichiers ultérieurement.
 
-Les liens nécessitent une authentification. Vous pouvez authentifier les liens à l'aide des informations d'identification stockées dans le service d'identification Workload Factory ou avec vos informations d'identification stockées dans AWS Secrets Manager. Une seule méthode d'authentification est prise en charge par lien. Par exemple, si vous sélectionnez l'authentification du lien avec AWS Secrets Manager, vous ne pourrez pas changer la méthode d'authentification ultérieurement.
+Les liens nécessitent une authentification. Vous pouvez authentifier les liens à l’aide d’informations d’identification stockées dans le service d’identification de Workload Factory ou dans AWS Secrets Manager. Une seule méthode d'authentification est prise en charge par lien. Par exemple, si vous choisissez l'authentification des liens avec AWS Secrets Manager, vous ne pourrez plus modifier la méthode d'authentification ultérieurement.
 
 
 NOTE: AWS Secrets Manager n'est pas pris en charge lors de l'utilisation d'un agent de console.
@@ -32,15 +32,15 @@ NOTE: AWS Secrets Manager n'est pas pris en charge lors de l'utilisation d'un ag
 
 L'association d'un nouveau lien comprend la création et l'association du lien.
 
-Vous avez deux options pour créer des liens dans ce flux de travail : automatiquement ou manuellement. Si vous avez un compte AWS GovCloud, vous devez créer un nouveau lien manuellement.
+Vous pouvez créer un lien automatiquement ou manuellement dans ce flux de travail. Si vous possédez un compte AWS GovCloud, vous devez créer un nouveau lien manuellement.
 
-* Automatiquement : Crée un lien avec enregistrement automatique via Workload Factory. Un lien créé automatiquement nécessite des jetons pour l’automatisation de Workload Factory et le code CloudFormation est de courte durée. Il ne peut être utilisé que pendant six heures maximum.
-* Manuellement : Crée un lien par enregistrement manuel en utilisant soit CloudFormation, soit Terraform depuis le Codebox. Le code est conservé, ce qui vous laisse plus de temps pour finaliser l’opération. Cela est utile lorsque vous travaillez avec différentes équipes comme la sécurité et DevOps qui pourraient d'abord devoir accorder les autorisations nécessaires à la création du lien.
+* Automatiquement : crée un lien avec enregistrement automatique via Workload Factory. Un lien créé automatiquement nécessite des jetons pour l’automatisation de Workload Factory. Le code CloudFormation a une durée de vie limitée et est valable jusqu’à six heures.
+* Manuellement : crée un lien avec un enregistrement manuel à l’aide de CloudFormation ou de Terraform à partir de Codebox. Le code est conservé, ce qui vous laisse plus de temps pour finaliser l’opération. Cette option est utile lorsque vous travaillez avec des équipes telles que Security et DevOps, qui peuvent d’abord devoir accorder les autorisations nécessaires pour finaliser la création du lien.
 
 
 .Avant de commencer
-* Vous devez réfléchir à l'option de création de liens que vous allez utiliser.
-* Vous devez disposer d'au moins un système de fichiers FSx for ONTAP dans NetApp Workload Factory. Pour découvrir les systèmes de fichiers FSx for ONTAP, vous devez posséder un compte AWS avec des autorisations pour les instances FSx for ONTAP et link:https://docs.netapp.com/us-en/workload-setup-admin/add-credentials.html#overview["ajouter des informations d'identification dans Workload Factory"^] avec des autorisations de consultation, de planification et d'analyse pour la gestion du stockage.
+* Choisissez l'option de création de lien à utiliser.
+* Vous devez disposer d'au moins un système de fichiers FSx for ONTAP dans Workload Factory. Pour détecter les systèmes de fichiers FSx for ONTAP, vous devez disposer d'un compte AWS avec les autorisations pour les instances FSx for ONTAP et link:https://docs.netapp.com/us-en/workload-setup-admin/add-credentials.html#overview["ajouter des informations d'identification dans Workload Factory"^] avec les autorisations _view, planning, and analysis_ pour la gestion du stockage.
 * Les ports suivants doivent être ouverts dans le groupe de sécurité associé au système de fichiers FSx for ONTAP pour la connectivité du lien.
 +
 ** Pour la console Workload Factory : port 443 (HTTPS)
@@ -160,17 +160,17 @@ Le modèle CloudFormation accorde trois autorisations à Lambda lors de son lanc
 "lambda:GetFunction",
 "lambda:UpdateFunctionCode"
 ----
-. Sélectionnez *Créer une pile* puis sélectionnez *Continuer*.
+. Sélectionnez *Créer une pile*, puis sélectionnez *Continuer*.
 +
 Vous pouvez suivre l'état de la création du lien sur la page Événements. Cela ne devrait pas prendre plus de cinq minutes.
 
-. Retournez à l'interface de NetApp Workload Factory et vous verrez que le lien est associé au système de fichiers Amazon FSx for ONTAP.
+. Retournez à l’interface de Workload Factory. Le lien est associé au système de fichiers FSx for ONTAP.
 
 
 --
 .Créer manuellement
 --
-Vous pouvez créer un lien à l'aide de deux outils d'infrastructure en tant que code (IaC) depuis le Codebox : CloudFormation ou Terraform. Avec cette option, vous extrayez l'ARN du lien depuis AWS CloudFormation et le renseignez ici. Workload Factory enregistre manuellement le lien pour vous.
+Vous pouvez créer un lien à l’aide de deux outils d’infrastructure en tant que code (IaC) à partir de Codebox : CloudFormation ou Terraform. Vous récupérez l’ARN du lien depuis AWS CloudFormation et vous le saisissez dans la console Workload Factory. Workload Factory enregistre manuellement le lien pour vous.
 
 .Étapes
 . Connectez-vous en utilisant l'un des link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["expériences de la console"^].
@@ -209,7 +209,7 @@ Saisissez l'ARN du rôle d'exécution Lambda dans la zone de texte.
 
 
 .. *Étiquettes* : Vous pouvez éventuellement ajouter des étiquettes que vous souhaitez associer à ce lien afin de pouvoir catégoriser plus facilement vos ressources. Par exemple, vous pouvez ajouter une étiquette qui identifie ce lien comme étant utilisé par Amazon FSx pour les systèmes de fichiers ONTAP.
-.. *Enregistrement du lien* : Sélectionnez CloudFormation ou Terraform pour obtenir les instructions d’enregistrement du lien, puis suivez-les.
+.. *Enregistrement du lien* : Sélectionnez CloudFormation ou Terraform, puis suivez les instructions pour enregistrer le lien.
 +
 Le modèle CloudFormation accorde trois autorisations à Lambda lors de son lancement. Workload Factory utilise ces autorisations lors de l'utilisation de liens.
 
@@ -246,34 +246,36 @@ Après avoir créé un lien, associez-le à un ou plusieurs systèmes de fichier
 
 .Étapes
 . Connectez-vous en utilisant l'un des link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["expériences de la console"^].
-. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet de naviguer vers des charges de travail telles que le stockage, eda, ai, bases de données, vmware et l'administration."] puis sélectionnez *Stockage*.
-. Dans le menu Stockage, sélectionnez *FSx for ONTAP*.
-. Dans *FSx pour ONTAP*, sélectionnez le menu actions du système de fichiers auquel associer un lien, puis sélectionnez *Associer un lien*.
-. Sur la page « Associer un lien », sélectionnez *Associer un lien existant*, sélectionnez le lien, puis sélectionnez *Continuer*.
-. Sélectionnez le mode d'authentification.
+. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet de naviguer vers des charges de travail telles que le stockage, eda, ai, bases de données, vmware et l'administration."] puis sélectionnez *Administration*.
+. Dans le menu Administration, sélectionnez *Liens*.
+. Sur la page Liens, sélectionnez *Créer et associer un lien*.
+. Dans la boîte de dialogue « Lien associé », indiquez les informations suivantes pour l’étape 1 sur 3 :
 +
-** Workload Factory : saisissez le mot de passe deux fois.
-** AWS Secrets Manager : saisissez l’ARN secret.
+** *Compte AWS* : Sélectionnez le compte AWS auquel associer le lien.
+** *Région* : Sélectionnez la région pour le lien.
+** *VPC* : Sélectionnez le VPC auquel associer le lien.
+** *Systèmes de fichiers FSx for ONTAP* : Sélectionnez un ou plusieurs systèmes de fichiers à associer au lien.
+
+
+. Sélectionnez *Continuer* pour passer à l'étape 2 sur 3.
+. Veuillez fournir les informations suivantes pour l'étape 2 sur 3 :
 +
-Vérifiez que l'ARN secret contient les paires clé-valeur suivantes, bien que _filesystemID_ soit facultatif.
+** Sélectionnez *Associer un lien existant*.
+** *Nom du lien*: Sélectionnez le lien.
 
+
+. Sélectionnez *Continuer* pour passer à l'étape 3 sur 3.
+. Sélectionnez le mode d'authentification. Saisissez les détails du mode d'authentification pour chaque système de fichiers.
 +
-*** filesystemID = FSx_filesystem_id (facultatif)
-*** user = FSx_user
-*** mot de passe = user_password
-+
-
-NOTE: L'authentification auprès d'AWS Secrets Manager requiert un utilisateur, soit l'utilisateur _FSx_user_ que vous fournissez, soit un autre utilisateur créé sur le système de fichiers FSx for ONTAP. L'utilisateur par défaut est  `fsxadmin` si vous n'en fournissez pas.
+** *Workload Factory*: saisissez le mot de passe deux fois.
+** *AWS Secrets Manager* : saisissez l’ARN du secret.
 
 
-
-
-
-. Sélectionnez *appliquer*.
+. Sélectionnez *Authenticate*.
 
 
 .Résultat
-Le lien est associé au système de fichiers Amazon FSx for ONTAP. Vous pouvez effectuer des opérations avancées ONTAP.
+Le lien est associé au(x) système(s) de fichiers FSx for ONTAP. Vous pouvez effectuer des opérations ONTAP avancées.
 
 .Informations connexes
 link:links-overview.html#when-a-link-is-required["En savoir plus sur les liens"].
@@ -311,7 +313,7 @@ Le secret doit contenir les paires clé-valeur suivantes :
 Problème:: Le secret ne contient pas d'identifiants ONTAP valides pour l'authentification du système de fichiers.
 +
 --
-*Résolution* : Fournissez des informations d’identification permettant d’authentifier les systèmes de fichiers FSx pour ONTAP dans AWS Secrets Manager.
+*Résolution* : Dans AWS Secrets Manager, fournissez des informations d’identification permettant d’authentifier les systèmes de fichiers FSx for ONTAP.
 
 --
 

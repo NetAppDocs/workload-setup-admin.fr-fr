@@ -1,0 +1,21 @@
+= Modifier le titre et la description d'un tableau de bord personnalisé
+:allow-uri-read: 
+
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== Modifier le titre et la description d'un tableau de bord personnalisé
+
+Vous pouvez modifier le titre et la description d'un tableau de bord personnalisé depuis le catalogue des tableaux de bord ou la vue du tableau de bord afin qu'ils restent exacts à mesure que le tableau de bord évolue. Ces deux champs sont obligatoires, et deux tableaux de bord peuvent avoir le même titre.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["Apprenez à gérer les tableaux de bord personnalisés"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== Associer plusieurs systèmes de fichiers FSx for ONTAP à un lien
+
+Vous pouvez désormais associer plusieurs systèmes de fichiers FSx for ONTAP à un lien nouveau ou existant dans un même flux de travail, au lieu de répéter l'association pour chaque système de fichiers. Vous pouvez authentifier le lien en saisissant les identifiants ONTAP pour chaque système de fichiers ou en appliquant les mêmes identifiants à plusieurs systèmes de fichiers.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["Découvrez comment associer un lien à des systèmes de fichiers FSx for ONTAP"]

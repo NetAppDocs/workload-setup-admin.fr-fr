@@ -21,7 +21,7 @@ Contrôlez l'accès aux fonctionnalités d'IA dans Workload Factory. Vous pouvez
 [[about-ai-features]]
 == À propos des fonctionnalités d'IA
 
-Workload Factory inclut plusieurs fonctionnalités basées sur l'IA qui améliorent votre expérience, telles que Ask Me, des agents IA, des tableaux de bord personnalisés, Rule builder et des analyseurs pour EMS, les journaux de base de données et la latence.
+Workload Factory inclut plusieurs fonctionnalités basées sur l’IA qui améliorent votre expérience, telles que Ask Me, des agents IA, des tableaux de bord personnalisés, des règles personnalisées et des analyseurs pour EMS, les journaux de base de données et la latence.
 
 En tant qu'administrateur de Workload Factory, vous pouvez contrôler la manière dont ces fonctionnalités utilisent l'IA sur la page des paramètres d'IA.
 
@@ -44,7 +44,7 @@ NetApp-managed Bedrock (Recommandé):: Utilisez un service AWS Bedrock géré pa
 Bedrock géré par le client:: Utilisez votre propre configuration AWS Bedrock.
 +
 --
-* Pour des résultats optimaux, NetApp recommande d'utiliser Anthropic Claude Sonnet 4.5 ou 4.6 avec votre configuration Amazon Bedrock
+* Pour des résultats optimaux, NetApp recommande d'utiliser le modèle Anthropic Claude Sonnet le plus récent avec votre configuration Amazon Bedrock
 
 
 --

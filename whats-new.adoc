@@ -2,16 +2,62 @@
 sidebar: sidebar 
 permalink: whats-new.html 
 keywords: 'what"s new, features, new, release notes, enhancements, fixes' 
-summary: 'Découvrez les nouveautés concernant les fonctionnalités d"administration de Workload Factory, telles que les identifiants du fournisseur de cloud, les améliorations de Codebox et bien plus encore.' 
+summary: Découvrez les nouvelles fonctionnalités et améliorations de l’administration de NetApp Workload Factory, notamment les informations d’identification du fournisseur de cloud et les mises à jour de Codebox. 
 ---
-= Nouveautés des fonctionnalités d'administration de NetApp Workload Factory
+= Nouveautés de l’administration de NetApp Workload Factory
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/
 
 
 [role="lead"]
-Découvrez les nouveautés concernant les fonctionnalités d'administration de Workload Factory, telles que les identifiants du fournisseur de cloud, les améliorations de Codebox et bien plus encore.
+Découvrez les nouvelles fonctionnalités d’administration de NetApp Workload Factory, ainsi que leurs améliorations, telles que les identifiants du fournisseur de cloud et Codebox, afin de pouvoir tirer parti des nouvelles fonctionnalités lors de la configuration et de la gestion de Workload Factory.
+
+
+
+[[26-november-2026]]
+== 26 novembre 2026
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== Modifier le titre et la description d'un tableau de bord personnalisé
+
+Vous pouvez modifier le titre et la description d'un tableau de bord personnalisé depuis le catalogue des tableaux de bord ou la vue du tableau de bord afin qu'ils restent exacts à mesure que le tableau de bord évolue. Ces deux champs sont obligatoires, et deux tableaux de bord peuvent avoir le même titre.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["Apprenez à gérer les tableaux de bord personnalisés"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== Associer plusieurs systèmes de fichiers FSx for ONTAP à un lien
+
+Vous pouvez désormais associer plusieurs systèmes de fichiers FSx for ONTAP à un lien nouveau ou existant dans un même flux de travail, au lieu de répéter l'association pour chaque système de fichiers. Vous pouvez authentifier le lien en saisissant les identifiants ONTAP pour chaque système de fichiers ou en appliquant les mêmes identifiants à plusieurs systèmes de fichiers.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["Découvrez comment associer un lien à des systèmes de fichiers FSx for ONTAP"]
+
+
+
+[[26-november-2026]]
+== 26 novembre 2026
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== Modifier le titre et la description d'un tableau de bord personnalisé
+
+Vous pouvez modifier le titre et la description d'un tableau de bord personnalisé depuis le catalogue des tableaux de bord ou la vue du tableau de bord afin qu'ils restent exacts à mesure que le tableau de bord évolue. Ces deux champs sont obligatoires, et deux tableaux de bord peuvent avoir le même titre.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["Apprenez à gérer les tableaux de bord personnalisés"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== Associer plusieurs systèmes de fichiers FSx for ONTAP à un lien
+
+Vous pouvez désormais associer plusieurs systèmes de fichiers FSx for ONTAP à un lien nouveau ou existant dans un même flux de travail, au lieu de répéter l'association pour chaque système de fichiers. Vous pouvez authentifier le lien en saisissant les identifiants ONTAP pour chaque système de fichiers ou en appliquant les mêmes identifiants à plusieurs systèmes de fichiers.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["Découvrez comment associer un lien à des systèmes de fichiers FSx for ONTAP"]
 
 
 
